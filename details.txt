@@ -1,0 +1,34 @@
+ *AWS VPC & EC2 Practice Lab*
+
+1. VPC Setup
+- VPC Name
+- IPv4 CIDR: `10.0.0.0/16`
+- Public & Private subnets created:
+  - Public-Subnet: `10.0.1.0/24`
+  - Private-Subnet: `10.0.2.0/24`
+- Internet Gateway attached for Public-Subnet
+
+---
+ 2. Route Tables
+- Public-RT → route `0.0.0.0/0` → IGW (for Public-Subnet)
+- Private-RT → default routes only (no IGW)
+- Subnets associated accordingly
+---
+
+3. Security Group
+- Security Group Name
+- Inbound Rules:
+  - SSH (22) → My IP only (<mypublicIP>/32)
+  - HTTP (80) 
+- Outbound Rules: All traffic allowed
+- Attached to EC2 instance in Public-Subnet
+
+---
+ 4. EC2 Instance
+- AMI: Amazon Linux 2
+- Instance Type: t2.micro (Free Tier)
+
+---
+5- Tested
+- Cmd
+ssh -i "C:\Users\sohai\Downloads\pst1.pem" ec2-user@<98.86.172.73>
